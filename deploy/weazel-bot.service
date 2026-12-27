@@ -1,0 +1,18 @@
+[Unit]
+Description=Weazel News Discord Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=weazel
+WorkingDirectory=/opt/weazel-news-bot
+ExecStart=/opt/weazel-news-bot/.venv/bin/python bot.py
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
